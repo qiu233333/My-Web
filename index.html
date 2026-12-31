@@ -497,30 +497,6 @@
             background: linear-gradient(45deg,#ff7eb3,#ff758c);
         }
 
-        .sakura-trail {
-            position: fixed;
-            z-index: 1200;
-            color: #ffd1ea;
-            pointer-events: none;
-            user-select: none;
-            font-size: 18px;
-            line-height: 1;
-            text-shadow: 0 0 8px rgba(255, 153, 214, 0.8);
-            animation: sakuraFall 900ms ease-out forwards;
-        }
-
-        @keyframes sakuraFall {
-            0% {
-                opacity: 0.95;
-                transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translate3d(var(--petal-x), 58px, 0) rotate(150deg) scale(0.3);
-            }
-        }
-
         footer {
             text-align: center;
             padding: 30px;
@@ -942,7 +918,6 @@
         const songListBox = document.getElementById("songList");
         let currentSongIndex = 0;
         let isDraggingProgress = false;
-        let lastTrailTime = 0;
         let waitingForMusicUnlock = false;
 
         function openModal(id) {
@@ -1104,25 +1079,6 @@
         audio.addEventListener("pause", updateMusicButton);
         audio.addEventListener("ended", () => loadSong(currentSongIndex + 1, true));
 
-        // 光标移动时生成一片小樱花，并让它自然下落消失。
-        document.addEventListener("pointermove", (event) => {
-            const now = Date.now();
-            if (now - lastTrailTime < 45) return;
-            lastTrailTime = now;
-
-            const petal = document.createElement("span");
-            petal.className = "sakura-trail";
-            petal.textContent = Math.random() > 0.5 ? "桜" : "✿";
-            petal.style.left = `${event.clientX}px`;
-            petal.style.top = `${event.clientY}px`;
-            petal.style.setProperty("--petal-x", `${Math.random() * 50 - 25}px`);
-            document.body.appendChild(petal);
-
-            window.setTimeout(() => {
-                petal.remove();
-            }, 900);
-        });
-
         audio.volume = Number(volumeControl.value);
         audio.autoplay = true;
         loadSong(0, true);
@@ -1211,5 +1167,7 @@ function speak(text) {
 }
 
 </script>
+    <!-- 夜樱星芒光标拖尾与点击绽放特效 -->
+    <script src="./sakura-cursor.js" defer></script>
 </body>
 </html>
